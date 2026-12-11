@@ -1,11 +1,13 @@
-{ inputs, pkgs, ... }:
+{
+  inputs,
+  lib,
+  pkgs,
+  ...
+}:
 
 {
   imports = [
     inputs.catppuccin.nixosModules.catppuccin
-    # These modules are still unavailable on stable.
-    "${inputs.nixpkgs-unstable}/nixos/modules/programs/wayland/noctalia.nix"
-    "${inputs.nixpkgs-unstable}/nixos/modules/services/display-managers/noctalia-greeter.nix"
   ];
 
   catppuccin = {
@@ -50,12 +52,18 @@
     recommendedServices.enable = true;
   };
 
+  # Noctalia uses the freedesktop sound theme at runtime.
+  xdg.sounds.enable = true;
+
   programs.niri = {
     enable = true;
   };
 
-  # Noctalia provides the session authentication agent; retain the system authority.
-  security.polkit.enable = true;
+  security.polkit = {
+    # Noctalia provides the session authentication agent; retain the system authority.
+    enable = true;
+    enablePkexecWrapper = lib.mkDefault true;
+  };
 
   programs.kdeconnect.enable = true;
 
