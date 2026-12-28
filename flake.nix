@@ -108,6 +108,13 @@
               enable = true;
               entry = "${pkgs.stylua}/bin/stylua --config-path config/nvim/stylua.toml";
             };
+            flake-lock-majors = {
+              enable = true;
+              name = "flake-lock-majors";
+              entry = "${pkgs.python3}/bin/python3 ${./nix/check_flake_lock.py}";
+              files = "^(flake\\.lock|flake\\.nix)$";
+              pass_filenames = false;
+            };
           };
         };
       };
