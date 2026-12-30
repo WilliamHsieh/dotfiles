@@ -62,6 +62,6 @@ let
 in
 {
   home.activation.writeNixdConfig = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    run echo '${nixConfig}' > "$HOME/.config/nvim/after/lsp/nixd.lua"
+    run sh -c 'echo "$1" > "$2"' sh '${nixConfig}' "$HOME/.config/nvim/after/lsp/nixd.lua"
   '';
 }
