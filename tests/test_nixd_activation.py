@@ -34,10 +34,10 @@ class NixdActivationTest(unittest.TestCase):
             target.write_text("existing")
             env = {**os.environ, "HOME": home}
             subprocess.run(["bash", "-e", "-c", "run() { :; }\n" + fragment],
-                           env=env, check=True)
+                            env=env, check=True)
             self.assertEqual(target.read_text(), "existing")
             subprocess.run(["bash", "-e", "-c", 'run() { "$@"; }\n' + fragment],
-                           env=env, check=True)
+                            env=env, check=True)
             self.assertEqual(target.read_text(), EXPECTED)
 
 
